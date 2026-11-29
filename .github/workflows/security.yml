@@ -9,7 +9,7 @@ permissions: {}
 
 jobs:
   report:
-    uses: NDDev-Technocracy-OpenNetwork/nddev-ci/.github/workflows/security.yml@534b2785b49d5d36d074902aa9eefcb5786d898a # v0.6.83
+    uses: NDDev-Technocracy-OpenNetwork/nddev-ci/.github/workflows/security.yml@c63a570f042925497a02891b8a0a09ed49bf10b2 # v0.6.181
     permissions:
       contents: read
       issues: write
