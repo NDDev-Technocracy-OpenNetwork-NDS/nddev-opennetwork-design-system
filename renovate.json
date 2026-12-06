@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "ignorePaths": ["packages/**"],
+  "packageRules": [
+    {
+      "description": "Keep Playwright at the qualified Firefox version until the axe popover regression is resolved.",
+      "matchPackageNames": [
+        "@playwright/test",
+        "playwright-core",
+        "playwright"
+      ],
+      "allowedVersions": "1.64.1"
+    }
+  ]
+}

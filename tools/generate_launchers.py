@@ -10,10 +10,14 @@ import subprocess
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUTS = ['.gitattributes', 'assets/nddev-mark.svg', 'assets/brand-source.json', 'tokens/tokens.json',
+INPUTS = ['.gitattributes', '.python-version', 'assets/nddev-mark.svg', 'assets/brand-source.json', 'tokens/tokens.json',
           'tools/generate_launchers.py', 'tools/requirements-icons.txt', 'tools/with-renderer-zlib.sh']
-RENDERER_VERSION = '12.3.0'
-CANONICAL_RENDERER = {'platform': 'Linux-x86_64', 'python': '3.15.0',
+[RENDERER_VERSION] = [
+    line.split()[0].split('==', 1)[1]
+    for line in (ROOT / 'tools/requirements-icons.txt').read_text().splitlines()
+    if line.lower().startswith('pillow==')
+]
+CANONICAL_RENDERER = {'platform': 'Linux-x86_64', 'python': (ROOT / '.python-version').read_text().strip(),
                       'pillow': RENDERER_VERSION, 'zlib': '1.3.2'}
 
 
