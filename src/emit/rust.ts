@@ -523,7 +523,7 @@ fonts = []
   files.set(
     "rust-toolchain.toml",
     `${HEADER.replace("//", "#")}[toolchain]
-channel = "1.100.0"
+channel = "1.100.1"
 components = ["clippy", "rustfmt"]
 `,
   );
